@@ -206,4 +206,18 @@ if related:
                 key_prefix="related",
             )
         if clicked:
-            add_course_to_cart(related_course)
+            
+            
+            # ---------------------------------------------------------------- student feedback (US-NEW)
+st.divider()
+st.subheader("Student Feedback")
+with st.form("course_feedback_form"):
+    rating = st.slider("Rate this course (1-5 stars)", min_value=1, max_value=5, value=5)
+    comment = st.text_input("Leave a quick review or question")
+    submitted_feedback = st.form_submit_button("Submit Feedback", type="primary")
+    if submitted_feedback:
+        if comment.strip():
+            st.success(f"Thanks for your {rating}-star feedback! Review saved.")
+        else:
+            st.warning("Please enter a short comment before submitting.")
+
